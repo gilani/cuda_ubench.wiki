@@ -10,8 +10,11 @@
 ## IPC Chart
 Instruction ThreadsPerBlock NumBlocks IPC
 `__mul24 128 1 0.93`
+
 `__fmaf 128 1 0.92`
+
 `__mul24 32 1 0.24`
+
 
 
 
