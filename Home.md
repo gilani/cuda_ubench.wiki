@@ -24,17 +24,11 @@
 |Instruction | ThreadsPerBlock | NumBlocks | IPC | IdealIPC |
 |------------|-----------------|-----------|-----|----------|
 |__mul24| 128 | 1 | 0.93| 4.00 |
-|-------|-----|---|-----|---|
 |__fmaf| 128 | 1 | 0.92 | 4.00 |
-|------|-----|---|------|---|
 |__mul24 | 32 | 1 | 0.24 | 1.00 |
-|-------|-----|---|------|---|
 |__expf | 32 | 1 | 0.023 | 0.125|
-|-------|-----|---|------|---|
 |__expf | 16*32 | 1 | 0.35 | ??|
-|-------|-----|---|------|---|
 |__expf | 32*32 | 1 | 0.48 | 0.5 |
-|-------|-----|---|------|---|
 |__sinf | 32*32 | 1 | 0.48 | 0.5 |
 |-------|-----|---|------|---|
 
@@ -45,12 +39,11 @@
 * Max exponential throughput seems to be 0.5 per SM, compared to FP32 throughput of 4. 
 
 ## Sine-Cosine Implementation
-* sine is implemented as direct instruction
-* about 17-18 cycle latency for sfp pipeline
+* Sfpu/shared memory share a the same input fifo. Too many sfp ops can cause it to get full
 ![image](https://github.com/user-attachments/assets/ca8b27ad-799f-4c45-bee2-de39275cbacf)
 * max warps per scheduler is 12
 ![image](https://github.com/user-attachments/assets/f05964bf-48f4-42cf-aa0d-30fc27eec62b)
-* Nsight suggests 32 cycles per warp instruction
+* Nsight suggests 32 cycles per warp instruction. Sfp op is issued over 8 scheduler cycles, and each scheduler cycles is stalled by 4 cycles for potential hazard avoidance?
 ![image](https://github.com/user-attachments/assets/be6f5ef4-e561-46e6-a5c4-27e3265e0dd0)
 
 
