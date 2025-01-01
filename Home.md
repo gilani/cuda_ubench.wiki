@@ -1,4 +1,4 @@
-#Ada Lovelace Arch
+# Ada Lovelace Arch
 ## SM
 ![image](https://github.com/user-attachments/assets/669691ae-f60e-4d12-9f2c-96fd1482c092)
 
@@ -19,7 +19,7 @@
 
 
 
-## IPC Chart
+## IPC Table
 
 |Instruction | ThreadsPerBlock | NumBlocks | IPC | IdealIPC |
 |------------|-----------------|-----------|-----|----------|
