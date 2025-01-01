@@ -39,6 +39,10 @@
 * Max exponential throughput seems to be 0.5 per SM, compared to FP32 throughput of 4. 
 
 ## Sine-Cosine Implementation
+* Sine implementation is broken into two ops
+`FMUL.RZ R7, R3, 0.15915493667125701904`
+`MUFU.SIN R3, R7`
+
 * Sfpu/shared memory share a the same input fifo. Too many sfp ops can cause it to get full
 ![image](https://github.com/user-attachments/assets/ca8b27ad-799f-4c45-bee2-de39275cbacf)
 * max warps per scheduler is 12
