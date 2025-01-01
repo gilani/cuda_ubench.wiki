@@ -1,3 +1,8 @@
+#Ada Lovelace Arch
+## SM
+![image](https://github.com/user-attachments/assets/669691ae-f60e-4d12-9f2c-96fd1482c092)
+
+
 # Math Rate
 ## FMA IPC
 * Single-thread, single-block achieves IPC of 0.25. Verified by both Nsight and capturing cudaEvents.
@@ -16,14 +21,38 @@
 
 ## IPC Chart
 
-|Instruction | ThreadsPerBlock | NumBlocks | IPC |
-|------------|-----------------|-----------|-----|
-|__mul24| 128 | 1 | 0.93|
-|-------|-----|---|-----|
-|__fmaf| 128 | 1 | 0.92 |
-|------|-----|---|------|
-|__mul24 | 32 | 1 | 0.24 |
-|-------|-----|---|------|
+|Instruction | ThreadsPerBlock | NumBlocks | IPC | IdealIPC |
+|------------|-----------------|-----------|-----|----------|
+|__mul24| 128 | 1 | 0.93| 4.00 |
+|-------|-----|---|-----|---|
+|__fmaf| 128 | 1 | 0.92 | 4.00 |
+|------|-----|---|------|---|
+|__mul24 | 32 | 1 | 0.24 | 1.00 |
+|-------|-----|---|------|---|
+|__expf | 32 | 1 | 0.023 | 0.125|
+|-------|-----|---|------|---|
+|__expf | 16*32 | 1 | 0.35 | ??|
+|-------|-----|---|------|---|
+|__expf | 32*32 | 1 | 0.48 | 0.5 |
+|-------|-----|---|------|---|
+|__sinf | 32*32 | 1 | 0.48 | 0.5 |
+|-------|-----|---|------|---|
+
+## Exponential Implementation
+*expf is implemented as a multi-instruction sequence. First the number is multiplied with 1/ln(2). Then potentially a table lookup is done.
+        `mul.f32 	%f4, %f5, 0f3FB8AA3B;`
+	`ex2.approx.f32 	%f5, %f4;`
+* Max exponential throughput seems to be 0.5 per SM, compared to FP32 throughput of 4. 
+
+## Sine-Cosine Implementation
+* sine is implemented as direct instruction
+* about 17-18 cycle latency for sfp pipeline
+![image](https://github.com/user-attachments/assets/ca8b27ad-799f-4c45-bee2-de39275cbacf)
+* max warps per scheduler is 12
+![image](https://github.com/user-attachments/assets/f05964bf-48f4-42cf-aa0d-30fc27eec62b)
+* Nsight suggests 32 cycles per warp instruction
+![image](https://github.com/user-attachments/assets/be6f5ef4-e561-46e6-a5c4-27e3265e0dd0)
+
 
 
 
